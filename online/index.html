@@ -1,0 +1,927 @@
+﻿<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dayleaf — 2027 Advanced Life Planner</title>
+<style>
+*{box-sizing:border-box}body{--ink:#283e33;--muted:#65736b;--paper:white;--bg:#f8f5ef;--line:#e9e5dc;--tint:#e4ebdf;margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 "Segoe UI",Arial,sans-serif}
+body.dark{--ink:#edf3ea;--muted:#bac8be;--paper:#25362e;--bg:#17241f;--line:#405247;--tint:#405849;color-scheme:dark}
+button,input,select,textarea{font:inherit;color:inherit;border:1px solid var(--line);background:var(--paper);padding:10px 14px;border-radius:11px;min-width:0}
+button{cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:9px;font-weight:500;transition:filter .15s}button:hover{filter:brightness(.94);box-shadow:0 0 0 2px #839e862e}svg{flex:none;vertical-align:middle}
+aside{position:fixed;inset:0 auto 0 0;width:229px;display:flex;flex-direction:column;background:var(--paper);border-right:1px solid var(--line);padding:28px 17px 20px;overflow:auto;z-index:3}
+.brand{display:flex;align-items:center;gap:9px;font: bold 31px Georgia;letter-spacing:-1.5px;margin:0 9px 28px}.brand small{font:600 10px "Segoe UI",sans-serif;letter-spacing:1.6px;margin-top:4px}
+small,.muted{color:var(--muted)}small{display:block;font-size:13px}
+aside button,.plain{background:transparent;border:0}aside button{justify-content:start;width:100%;gap:13px;margin:1px 0;padding:10px 13px;color:var(--muted)}
+.active,.primary{background:#34483b;color:white;border-color:transparent}.active{background:var(--tint);color:var(--ink);font-weight:600}
+.cap{font-size:11px;letter-spacing:1.55px;text-transform:uppercase;font-weight:700;color:var(--muted);margin:24px 13px 8px}
+main{margin-left:229px;padding:34px clamp(22px,3.3vw,64px) 60px;max-width:1550px}
+.flex,header,.row{display:flex;align-items:center;gap:12px}header,.between{justify-content:space-between}header{margin-bottom:24px;flex-wrap:wrap}h1,h2,h3,p{margin:0}h1{font:normal clamp(32px,3vw,44px) Georgia;letter-spacing:-1.4px}h2{font-size:19px;letter-spacing:-.5px;font-weight:600}h3{font-size:16px}.wrap{flex-wrap:wrap}.picker{gap:0;background:var(--paper);border:1px solid var(--line);border-radius:11px}.picker button{padding:11px 9px}.picker select{border:none;appearance:none;text-align:center;padding:9px 0;cursor:pointer}
+.grid,.stats{display:grid;gap:19px;margin-top:19px;grid-template-columns:minmax(0,1.22fr) minmax(0,1fr)}.stats{grid-template-columns:repeat(3,minmax(0,1fr))}
+section,.hero{border-radius:20px;background:var(--paper);padding:22px 24px;border:1px solid var(--line);box-shadow:0 4px 14px #493c2010;min-width:0;overflow-wrap:anywhere}
+.hero{background:#e0e8d8;position:relative;overflow:hidden;color:#263e30;border:0;padding:25px 30px}.land{position:absolute;right:0;top:0;width:73%;height:100%;mask-image:linear-gradient(90deg,transparent,#000 43%)}.hero>div{position:relative}.hero strong{font:normal 49px/1.3 Georgia;letter-spacing:-1.6px}.hero .plain{padding:3px}.hero p{font-size:14px}
+.badge{display:inline-grid;place-items:center;width:39px;height:39px;border-radius:13px;background:var(--tint);flex:none}.metric{font-size:clamp(21px,2vw,31px);font-weight:600;letter-spacing:-.8px;margin-top:12px}.stats section{padding:18px 21px;position:relative}.spark{width:32%;max-width:115px;position:absolute;right:16px;bottom:21px}
+.legend{font-size:13px;color:var(--muted);margin:17px 0}.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:7px}
+.plot{height:185px;position:relative;margin:15px 0 26px 43px;display:flex;justify-content:space-around}.tick{position:absolute;width:100%;border-bottom:1px dashed var(--line)}.tick span{position:absolute;right:102%;top:-9px;color:var(--muted);font-size:12px}.group{display:flex;align-items:flex-end;gap:4px;position:relative;width:11%;justify-content:center}.group i{width:42%;max-width:24px;border-radius:6px 6px 0 0}.group small{position:absolute;top:104%}
+.ring{border-radius:50%;width:45%;aspect-ratio:1;display:grid;place-items:center;max-width:212px}.ring>div{width:68%;height:68%;border-radius:50%;display:grid;align-content:center;text-align:center;background:var(--paper);font-size:clamp(15px,1.4vw,22px);font-weight:600}.donut{min-height:240px;gap:6%}.grow{flex:1;min-width:0}.category{font-size:14px;margin:13px 0}
+.row{border-bottom:1px solid var(--line);padding:14px 0}.row:last-child{border:0}.row button{text-align:left;justify-content:start;padding:5px}.row b{font-weight:600}.link{background:none;border:0;padding:5px;font-size:14px;color:var(--muted)}.track{height:10px;background:var(--bg);border-radius:10px;margin:13px 0;overflow:hidden}.track div{background:#73957c;height:100%;border-radius:inherit}
+dialog{color:inherit;background:var(--paper);border:0;padding:26px;width:min(440px,94vw);border-radius:20px}dialog::backdrop,#shade{background:#142f2459;backdrop-filter:blur(3px)}label{display:block;margin:15px 0;font-size:14px}input,textarea,label select{width:100%;margin-top:5px;font-size:16px}textarea{min-height:95px}.danger{color:#bb5845}dialog p,section p{margin:14px 0;color:var(--muted)}.mobile,#shade{display:none}.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;text-align:center;margin:20px 0}.week button{padding:10px 0;display:block;min-height:64px}.week small{font-size:11px}.done{text-decoration:line-through;opacity:.65}
+main{margin-right:auto}
+.actions{flex-wrap:wrap;max-width:100%}
+.picker select{min-width:142px;text-align-last:center}
+.picker button,.mobile,.row button,.link{min-height:44px}
+.picker button,.mobile,.row button:not(.grow){min-width:44px}
+.stats section{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.stats .flex{width:100%}
+.stats .metric{margin:0;max-width:100%}
+.spark{position:static;width:28%}
+.row{flex-wrap:wrap;overflow-wrap:anywhere}
+.row .grow{flex:1 1 125px;min-width:0}
+.row button span{min-width:0}
+.row b{margin-left:auto;max-width:100%}
+.ring{grid-template-columns:100%;grid-template-rows:100%;flex:none}
+.ring>div{grid-template-columns:100%;line-height:1.15}
+.ring small{margin-bottom:4px}
+section:has(.donut){container-type:inline-size}
+@container(max-width:340px){
+ .donut{flex-direction:column;padding-top:20px;gap:6px}
+ .ring{width:174px}
+ .donut .grow{width:100%}
+ .category{margin:8px 0}
+}
+dialog{max-height:90dvh;overflow:auto;overscroll-behavior:contain}
+body:has(dialog[open]){overflow:hidden}
+@media(max-width:1240px){
+ aside{width:200px;padding-inline:11px}
+ main{margin-left:200px;padding:24px}
+ .grid,.stats{gap:14px}
+ section,.stats section{padding:18px}
+ .category{font-size:13px}
+ .spark{width:22%}
+}
+@media(max-width:1080px){
+ aside{display:none;width:min(285px,85vw);overscroll-behavior:contain}
+ body.open{overflow:hidden}
+ body.open aside,body.open #shade{display:flex}
+ #shade{position:fixed;inset:0;z-index:2}
+ main{margin:0}
+ .mobile{display:flex;padding:8px}
+ .hero p{max-width:52%}
+}
+@media(max-width:900px){
+ header{gap:16px;margin-bottom:16px}
+ .actions{width:100%;justify-content:space-between}
+ .picker{flex:1}
+ .picker select{flex:1;font-size:16px}
+ .spark{display:none}
+ .stats .flex{gap:8px;font-size:14px}
+ .badge{width:34px;height:34px}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .group small{font-size:12px}
+ .hero{padding:22px}
+ .hero strong{font-size:40px}
+}
+@media(max-width:760px){
+ main{padding:18px 14px 40px}
+ h1{font-size:clamp(24px,6.6vw,32px);letter-spacing:-.8px}
+ .grid{grid-template-columns:100%}
+ .stats{gap:9px}
+ .stats section{padding:13px;border-radius:15px}
+ .stats .flex{flex-direction:column;align-items:start}
+ .land{width:68%;mask-image:linear-gradient(90deg,transparent,#000 80%)}
+ .hero p{font-size:13px;max-width:59%}
+ .hero strong{font-size:clamp(28px,7vw,38px);letter-spacing:-1px}
+ .hero{padding:18px}
+ .week{gap:3px}
+ .week button{font-size:14px;min-height:52px;padding:5px 0}
+ .week small{font-size:11px}
+ .row{font-size:14px;gap:6px;padding:9px 0}
+ .row small{font-size:12px}
+ .plot{margin-left:36px}
+ .tick span{font-size:11px}
+ .group{gap:2px}
+}
+@media(max-width:600px){
+ .stats{grid-template-columns:100%;margin-top:13px}
+ .stats section{padding:12px 14px;gap:6px 10px}
+ .stats .flex{width:auto;flex-direction:row;align-items:center}
+ .stats .metric{margin-left:auto;font-size:19px}
+ .actions{display:grid;grid-template-columns:100%;gap:9px}
+ .actions .primary{min-height:46px}
+ .hero strong{display:block;width:fit-content;max-width:100%;background:#e0e8d8bd;border-radius:10px}
+ .hero .flex{gap:7px}
+ .grid{margin-top:14px}
+ dialog{padding:18px}
+ .week+ h2{font-size:17px}
+ section{padding:16px}
+ .wrap input[type=date]{max-width:100%;flex:1 1 155px}
+}
+@media(max-width:380px){
+ main{padding-inline:10px}
+ section{padding:13px}
+ .stats .flex{font-size:13px}
+ .stats .metric{font-size:17px}
+ .group small{font-size:11px}
+ .week small{font-size:10px}
+ .row .badge{display:none}
+ .hero{padding:15px}
+ .hero p{max-width:65%}
+}
+.brand>div{min-width:0;overflow-wrap:anywhere;letter-spacing:-.6px}
+.brand img{width:42px;height:46px;object-fit:contain;flex:none}
+.brand small{letter-spacing:1px}
+.primary{background:var(--accent)}
+.track div{background:var(--chart)}
+.hero{background:var(--mist);color:var(--deep)}
+.hero strong{background:transparent}
+.land,.brand svg{filter:hue-rotate(var(--angle))}
+#preview{margin:14px 0;padding:12px;background:var(--tint);border-radius:14px}
+.swatches{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:8px 0 12px}
+.swatches label{display:flex;align-items:center;gap:7px;border:1px solid var(--line);padding:9px 7px;border-radius:10px;margin:0;cursor:pointer;font-size:13px}
+.swatches label:has(:checked){background:var(--tint);outline:2px solid var(--chart)}
+.swatches input{width:16px;height:16px;margin:0;accent-color:var(--accent)}
+.swatches i{width:18px;height:18px;border-radius:50%}
+@media(max-width:380px){.swatches label{gap:4px;font-size:12px}}
+summary{cursor:pointer;font-weight:600;padding:10px 0}
+.notice{background:var(--tint);padding:6px 14px;border-radius:13px;margin-top:14px}
+.allocation{padding:13px 0;border-bottom:1px solid var(--line)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr));gap:14px;margin:16px 0}
+.tiles h2{margin-top:6px}
+.event{display:block;width:100%;text-align:left;background:var(--tint);border:0;margin-top:9px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.searchbar{margin:15px 0;gap:9px}
+.searchbar>*{max-width:100%;margin:0}
+.searchbar .grow{flex:1 1 190px}
+.excerpt{white-space:pre-line;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+@media(max-width:480px){.searchbar>*{width:100%}.searchbar .grow{flex-basis:100%}}
+button.group,button.category{background:transparent;border:0;padding:0;color:inherit;border-radius:5px}
+button.group{height:100%;align-self:end}
+button.group:hover,button.category:hover{background:var(--tint)}
+button.category{width:100%;min-height:34px;margin:4px 0;gap:4px}
+.sampleTag{margin:-6px 0 14px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;font-size:14px}
+.sampleTag button{min-height:40px;padding:7px 12px}
+.account h2{overflow-wrap:anywhere;min-width:0}
+.account .metric{margin:8px 0}
+.account .track{margin:12px 0 8px}
+.account .flex{gap:8px}
+.account small{margin-bottom:14px}
+.account .link{min-height:44px}
+.summaryLine{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:11px 0;border-bottom:1px solid var(--line)}
+.summaryLine b{overflow-wrap:anywhere}
+.summaryLine:last-child{border:0}
+.viewSwitch{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.viewSwitch button{font-size:14px;padding:8px 11px;min-height:40px}
+.startSteps{margin-top:16px}
+.startSteps button{flex:1 1 auto}
+.startSteps h2{margin-bottom:14px}
+.warning{background:#ead5d0;color:#5b312a;border-radius:12px;padding:12px 15px;margin:12px 0;overflow-wrap:anywhere}
+@media(max-width:600px){.sampleTag{gap:10px}.viewSwitch{width:100%}.viewSwitch button{flex:1}}
+img.land.customBanner{object-fit:cover;filter:none;mask-image:linear-gradient(90deg,transparent 10%,#000 52%)}
+.hero:has(.customBanner)>div{width:fit-content;max-width:100%;background:var(--mist);box-shadow:0 0 22px 14px var(--mist);border-radius:10px}
+.hero:has(.customBanner) p{max-width:100%}
+#bannerPreview{padding:16px 12px;margin:10px 0;border-radius:12px;min-height:92px;display:flex;align-items:center}
+#bannerPreview>div{font-size:13px;font-weight:600}
+#bannerPreview strong{font-size:23px;display:block}
+[hidden]{display:none!important}#bannerPosition input{accent-color:var(--accent)}
+@media(max-width:600px){
+ .hero:has(.customBanner):not(#bannerPreview)>div{max-width:68%}
+ .hero:has(.customBanner):not(#bannerPreview) h3{font-size:14px;gap:5px}
+ .hero:has(.customBanner):not(#bannerPreview) strong{font-size:clamp(23px,6vw,34px)}
+}
+#privacyGate{width:min(390px,94vw);max-height:94dvh;padding:24px;overscroll-behavior:contain}
+#privacyGate::backdrop{background:var(--bg);backdrop-filter:none}
+body.screenLocked> :not(#privacyGate){visibility:hidden!important}
+.lockPanel{padding:14px;margin-top:14px;background:var(--tint);border:none}
+.lockPanel small{margin:6px 0 12px}
+#patternBoard{position:relative;display:grid;grid-template-columns:repeat(3,1fr);width:min(100%,260px,48dvh);aspect-ratio:1;margin:12px auto;touch-action:none;user-select:none}
+#patternBoard svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#patternBoard button{position:relative;background:none;padding:0;border:none;touch-action:none}
+#patternBoard button:before{content:"";display:block;width:17px;height:17px;border-radius:50%;background:currentColor;box-shadow:0 0 0 8px var(--tint)}
+#patternBoard button[aria-pressed=true]:before{box-shadow:0 0 0 6px currentColor}
+#lockMessage{font-weight:600;color:var(--ink)}
+#privacyGate input{letter-spacing:5px;text-align:center;font-size:24px}
+.lockPanel{border:1px solid var(--chart)}.lockPanel b{font-size:13px}.lockActions{margin:14px 0 10px;gap:8px}.lockActions button{flex:1 1 110px;min-height:46px}.lockPanel small{margin:0}</style>
+<body><noscript>Open this file in a browser with JavaScript enabled. Extract the ZIP first.</noscript><div id="shade" onclick="menu()"></div><aside id="nav"></aside><main id="app"></main><dialog id="modal"></dialog>
+<script>
+const $=id=>document.getElementById(id),esc=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+const paths={Lock:'M5 10h14v11H5z M8 10V7a4 4 0 0 1 8 0v3 M12 14v3',Notebooks:'M4 3h16v18H4zM8 3v18M12 8h5M12 12h4',
+Dashboard:'M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z',
+Transactions:'M3 7h18l-4-4M21 17H3l4 4',
+Budget:'M11 3a9 9 0 1 0 10 10H11z M15 2v7h7a8 8 0 0 0-7-7',
+Bills:'M5 3l3 2 4-2 4 2 3-2v18l-3-2-4 2-4-2-3 2zM9 9h6M9 14h4',
+Savings:'M6 8Q9 4 15 7l4-2v5l3 1v5l-3 1-1 4h-3v-2H9v2H6l-1-4Q0 13 6 8M4 12Q0 12 2 9M15 11h.3M9 9h3',
+Debt:'M2 5h20v14H2zM2 10h20M6 15h3',
+Calendar:'M3 5h18v16H3zM3 10h18M8 3v4M16 3v4',
+Habits:'M20 11v1a9 9 0 1 1-5-8M8 11l4 4L22 4',
+Meals:'M3 3v6q4 5 8 0V3M7 3v18M20 21V3q-6 4-5 11h5',
+'Brain dump':'M6 18a5 5 0 0 1-1-10 7 7 0 0 1 13 1 5 5 0 0 1 0 10H9M6 21h.1',
+Settings:'M3 6h5m4 0h9M3 17h10m4 0h4M8 6a2 2 0 1 0 4 0 2 2 0 1 0-4 0M13 17a2 2 0 1 0 4 0 2 2 0 1 0-4 0',
+Income:'M19 5L5 19M5 7v12h12',Expenses:'M5 19L19 5M7 5h12v12',Balance:'M20 8H4a2 2 0 0 1 0-4h14v4M2 6v13q0 2 2 2h16V8M21 12h-6v5h6z',
+plus:'M12 4v16M4 12h16',left:'M15 5l-7 7 7 7',right:'M9 5l7 7-7 7',menu:'M3 5h18M3 12h18M3 19h18',info:'M12 3a9 9 0 1 0 .01 0M12 11v5M12 8h.01',close:'M6 6l12 12M6 18L18 6',check:'M4 12l5 5L20 5',circle:'M12 3a9 9 0 1 0 .01 0'}
+function icon(k,n=20){return '<svg width="'+n+'" height="'+n+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+paths[k]+'"/></svg>'}
+const art=`<svg class="land" preserveAspectRatio="xMaxYMid slice" viewBox="0 0 790 180" aria-hidden="true">
+<defs><linearGradient id="sky" x2=".9" y2=".4"><stop stop-color="#e0e8d8"/><stop offset="1" stop-color="#f8e9cf"/></linearGradient>
+<filter id="grain"><feTurbulence baseFrequency=".53" numOctaves="3" stitchTiles="stitch"/></filter>
+<path id="pine" d="M0 0l-5 17 3-1-8 16 5-2-10 18 7-2-11 19 17-4v12h4V61l17 4L8 46l7 2L5 30l5 2-8-16 3 1Z"/></defs>
+<rect width="790" height="180" fill="url(#sky)"/><circle cx="528" cy="73" r="47" fill="#efb085"/>
+<path fill="#c1c9ac" d="M0 96Q90 76 200 99T367 83Q410 57 473 91T575 81L664 44Q701 31 790 51V180H0Z"/>
+<path fill="#a1b69a" d="M0 110Q200 57 333 103T547 119Q625 70 703 75L790 31V180H0Z"/>
+<path fill="#799981" d="M0 96Q147 92 263 112T450 140Q549 137 623 113T790 74V180H0Z"/>
+<path fill="#527963" d="M0 125Q240 98 368 152T634 136L790 94V180H0Z"/>
+${Array.from({length:60},(_,i)=>`<use href="#pine" fill="#527963" transform="translate(${553+i*4} ${156-i*.95-(i*17%27)}) scale(${.35+i%5*.08})"/>`).join('')}
+<path fill="#345b4a" d="M410 180Q550 171 632 151T790 112V180Z"/>
+${[.45,.68,.52,.95,.6,1.2,.82,1.62,1,1.86,1.2].map((s,i)=>`<use href="#pine" fill="#345b4a" transform="translate(${604+i*19} ${172-i*4-60*s}) scale(${s})"/>`).join('')}
+<path d="M391 44q8-2 13 5 3-8 12-9M429 28q6 0 9 5 3-6 9-6M452 57q5 0 8 4 2-5 8-6" fill="none" stroke="#445d4b" stroke-width="2"/><rect width="100%" height="100%" filter="url(#grain)" opacity=".105"/></svg>`
+const now=new Date(),pad=n=>String(n).padStart(2,'0'),iso=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()),today=iso(now),date=s=>new Date(s+'T12:00:00'),fmt=(s,opt={month:'short',day:'numeric'})=>date(s).toLocaleDateString('en-US',opt)
+let day=today<'2027'? '2027-01-15':today,page='Dashboard',mode='Month',demo=true,db
+const month=()=>day.slice(0,7),shift=(n)=>{let d=date(month()+'-01');d.setMonth(d.getMonth()+n);return iso(d).slice(0,7)}
+const cats=['Housing','Food','Transport','Shopping','Lifestyle','Utilities','Health','Other'],colors=['#527762','#a8b5a0','#e3a189','#e7c580','#ac9aba','#89aeb7','#d48694','#a38a70']
+const blank=()=>({items:[],limits:{},currency:'USD',dark:false})
+function sample(){
+let data=blank(),m=month()
+function add(k,name,a,d,c='Other',extra={}){data.items.push({k,name,a,d,c,...extra})}
+;[3200,4200,3600,4900,4400,5400].forEach((a,i)=>{
+let t=shift(i-5)
+add('Income','Salary',a,t+'-01','Salary')
+if(i<5)add('Expense','Monthly expenses',[1640,2620,2150,3100,2850][i],t+'-09')
+})
+;[['Rent',1250,0],['Weekly groceries',315,1],['Fuel',245,2],['Home supplies',180,3],['Gym membership',110,4],['Fresh market',95,1],['Coffee shop',25,4]].forEach(([n,a,c],i)=>add('Expense',n,a,m+'-'+pad(2+i*2),cats[c]))
+add('Bill','Electricity',120,m+'-20','Utilities');add('Bill','Internet',65,m+'-23','Utilities');add('Bill','Car insurance',140,m+'-27','Transport')
+add('Saving','Emergency fund',4200,m+'-01','Other',{target:6000,id:1});add('Debt','Student loan',7600,m+'-01')
+add('Deposit','Emergency fund',500,m+'-05');add('Habit','Morning walk',0,day,'',{checks:[day]});add('Task','Review weekly spending',0,day);add('Meal','Vegetable pasta',0,day,'Dinner');add('Thought','Plan a weekend getaway',0,day)
+data.items.find(r=>r.k==='Deposit').account=1
+data.allocations={[m]:{Housing:1300,Food:600,Transport:350,Shopping:300,Lifestyle:200,Utilities:350,Health:200,Other:300}};data.limits[m]=3600;return data}
+const edition='standard',modeKey=edition==='standard'?'dayleafMode':'dayleafMode-'+edition
+const key=()=>demo?'dayleaf-example':'dayleaf-personal'
+function read(){try{demo=edition!=='buyer';demo=(localStorage.getItem(modeKey)||(demo?'example':'personal'))!=='personal';db=JSON.parse(localStorage.getItem(key()))}catch{db=null}db??=demo?sample():blank();prepareAccounts()}
+function prepareAccounts(){
+ let id=db.items.reduce((n,r)=>Math.max(n,Number.isSafeInteger(r.id)?r.id:0),0)
+ for(const r of db.items)if(['Debt','Saving'].includes(r.k)&&!r.id)r.id=++id
+}
+function save(){try{localStorage.setItem(key(),JSON.stringify(db));localStorage[modeKey]=demo?'example':'personal'}catch{alert('Storage unavailable. Export a backup before closing.')}modal.close();render()}
+function menu(){document.body.classList.toggle('open')}
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!modal.open)document.body.classList.remove("open")})
+matchMedia("(min-width:1081px)").addEventListener("change",()=>document.body.classList.remove("open"))
+function go(p){page=p;document.body.classList.remove('open');modal.close();render();window.scrollTo(0,0)}
+const money=a=>a.toLocaleString('en-US',{style:'currency',currency:db.currency}),short=a=>a.toLocaleString('en-US',{style:'currency',currency:db.currency,maximumFractionDigits:0,minimumFractionDigits:0})
+const rows=k=>db.items.filter(r=>k.split('|').includes(r.k)),sum=list=>list.reduce((n,r)=>n+Math.round(r.a*100),0)/100
+const tx='Income|Expense|Deposit|Payment',within=(list,m=month())=>list.filter(r=>r.d.startsWith(m)),sort=list=>list.slice().sort((a,b)=>a.d.localeCompare(b.d))
+function totals(m){
+let list=within(rows(tx+'|Bill'),m),income=sum(list.filter(r=>r.k==='Income')),expenses=sum(list.filter(r=>['Expense','Payment'].includes(r.k)||r.k==='Bill'&&r.done)),reserved=sum(list.filter(r=>r.k==='Deposit'||r.k==='Bill'&&!r.done)),balance=roundMoney(income-expenses)
+return {income,expenses,balance,reserved,safe:Math.max(0,roundMoney(balance-reserved))}}
+const btn=(name,action,cl='plain',title='')=>`<button type="button" class="${cl}" onclick="${action}" title="${title}" aria-label="${title||name.replace(/<[^>]*>/g,'').trim()}">${name}</button>`
+const topRow=(a,b)=>`<div class="flex between wrap"><h2>${a}</h2>${b}</div>`,link=p=>btn('View all '+icon('right',15),`go('${p}')`,'link')
+function picker(){return `<div class="flex picker">${btn(icon('left'),"move(-1)",'plain','Previous month')}<select aria-label="Month" onchange="day=this.value+'-01';render()">${Array.from({length:49},(_,i)=>{let m=shift(i-24);return `<option value="${m}" ${i===24?'selected':''}>${fmt(m+'-01',{month:'long',year:'numeric'})}</option>`}).join('')}</select>${btn(icon('right'),"move(1)",'plain','Next month')}</div>`}
+function move(n){day=shift(n)+'-01';render()}
+const dot=color=>`<span class="dot" style="background:${color}"></span>`
+function bars(){
+let data=Array.from({length:6},(_,i)=>({...totals(shift(i-5)),m:shift(i-5)})),max=Math.max(1,...data.flatMap(x=>[x.income,x.expenses])),unit=10**Math.floor(Math.log10(max/3)),scale=Math.ceil(max/3/unit)*3*unit
+return `<section><h2>Income vs expenses</h2><div class="legend flex"><span>${dot(colors[0])}Income</span><span>${dot(colors[2])}Expenses</span></div><div class="plot">
+${[0,1,2,3].map(i=>`<div class="tick" style="bottom:${i*100/3}%"><span>${(scale*i/3).toLocaleString('en-US',{notation:'compact'})}</span></div>`).join('')}
+${data.map(x=>`<button class="group" onclick="day='${x.m}-01';go('Transactions')" aria-label="Open ${x.m} transactions. Income ${money(x.income)}, expenses ${money(x.expenses)}" title="Income ${money(x.income)} · Expenses ${money(x.expenses)}">${[x.income,x.expenses].map((a,i)=>`<i style="height:${100*a/scale}%;background:${colors[i*2]}"></i>`).join('')}<small>${fmt(x.m+'-01',{month:'short'})}</small></button>`).join('')}</div></section>`}
+function categoryDetails(i){
+ const items=within(rows('Expense|Bill|Payment')).filter(r=>r.c===cats[i]&&(r.k!=='Bill'||r.done))
+ popup(cats[i]+' · '+money(sum(items)),list(sort(items).reverse()))
+}
+function pie(total){
+let displayTotal=Number.isInteger(total)?short(total):money(total)
+let wide=displayTotal.length>8
+let offset=0,parts=[],list=within(rows('Expense|Bill|Payment')).filter(r=>r.k!=='Bill'||r.done)
+let legend=cats.map((c,i)=>{let a=sum(list.filter(r=>r.c===c));if(!a)return '';let start=offset;offset+=100*a/total;parts.push(colors[i]+' '+start+'% '+offset+'%');return `<button class="flex between category" onclick="categoryDetails(${i})" title="${money(a)}"><span>${dot(colors[i])}${c}</span><b>${Math.round(100*a/total)}%</b></button>`}).join('')
+return `<section><h2>Spending by category</h2><div class="flex donut"><div class="ring" style="background:${total?'conic-gradient('+parts.join(',')+')':'var(--line)'}"><div><small>Total spent</small>${wide?total.toLocaleString("en-US",{notation:"compact",maximumFractionDigits:1}):displayTotal}</div></div><div class="grow">${wide?"<b>"+displayTotal+"</b>":""}${legend||'No expenses yet'}</div></div></section>`}
+function stats(){
+let data=Array.from({length:6},(_,i)=>totals(shift(i-5)))
+return '<div class="stats">'+['Income','Expenses','Balance'].map((name,i)=>{
+let vals=data.map(x=>x[name.toLowerCase()]),min=Math.min(...vals),range=Math.max(...vals)-min,color=['#528361','#cc8169','#987b47'][i]
+let line=vals.map((v,j)=>j*20+','+(37-32*(v-min)/(range||1))).join(' ')
+return `<section><div class="flex"><span class="badge" style="background:${['#e2eddf','#f9e2d9','#f7ebd1'][i]};color:${color}">${icon(name)}</span>${['Monthly income','Monthly expenses','Remaining balance'][i]}</div><div class="metric">${money(vals[5])}</div><svg class="spark" viewBox="0 0 100 45"><defs><linearGradient id="g${i}" x2="0" y2="1"><stop stop-color="${color}" stop-opacity=".28"/><stop offset="1" stop-color="${color}" stop-opacity="0"/></linearGradient></defs><polygon points="0,45 ${line} 100,45" fill="url(#g${i})"/><polyline points="${line}" stroke="${color}" stroke-width="2" fill="none"/></svg></section>`}).join('')+'</div>'}
+function progress(label,a,b,action){
+let percent=b?Math.round(a/b*100):0
+return `<section>${topRow(label,btn(b?percent+'%':'Set up',action,'active'))}<div class="track"><div style="width:${Math.min(percent,100)}%"></div></div>${money(a)} <span class="muted">of ${money(b)}</span></section>`}
+const index=r=>db.items.indexOf(r)
+function list(items){
+return items.map(r=>{
+let i=index(r),habit=r.k==='Habit',done=habit?r.checks.includes(day):r.done,tick=['Bill','Habit','Task','Meal'].includes(r.k),inc=r.k==='Income',note=habit?r.checks.length+' days completed':[fmt(r.d,{month:'short',day:'numeric',year:'numeric'}),linkedTo(r)?.name||r.c,r.time,r.k==='Bill'?(done?'Paid':r.d<today?'Overdue':'Due'):''].filter(Boolean).map(esc).join(' · ')
+return `<div class="row">${tick?btn(icon(done?'check':'circle'),`toggle(${i})`,done?'active':'plain','Toggle completion'):r.a?`<span class="badge">${icon(inc?'Income':r.k==='Deposit'?'Savings':'Expenses')}</span>`:''}
+<button class="plain grow" onclick="edit('${r.k}',${i})"><span class="${done?'done':''}">${esc(r.name)}<small>${note}</small></span></button>
+${r.a?'<b>'+(inc?'+':tx.split('|').includes(r.k)?'−':'')+money(r.a)+'</b>':''}
+${r.k==='Thought'?btn('Schedule',`edit('Task',${i})`,'active'):''}</div>`}).join('')||'<p>No entries yet.</p>'}
+function toggle(i){let r=db.items[i];if(r.k==='Habit')r.checks=r.checks.includes(day)?r.checks.filter(x=>x!==day):[...r.checks,day];else r.done=!r.done;save()}
+function allocations(){
+ const plans=db.allocations?.[month()]||{}
+ const spent=within(rows('Expense|Payment|Bill')).filter(r=>r.k!=='Bill'||r.done)
+ const allocated=cats.reduce((a,c)=>a+(plans[c]||0),0)
+ const limit=db.limits[month()]||0
+ return '<section style="margin-top:16px">'+topRow('Category budgets',btn('Edit limits','budget()','active'))+
+ '<p>'+(allocated?money(Math.abs(limit-allocated))+(limit>=allocated?' left to assign':' above your monthly limit'):'Set optional limits to see what’s left in each category.')+'</p>'+
+ cats.map((c,i)=>{
+ const a=sum(spent.filter(r=>r.c===c)),b=plans[c]
+ return `<div class="allocation"><div class="flex between wrap"><span>${dot(colors[i])}${c}</span><b>${money(a)}${b?' / '+money(b):''}</b></div>
+ ${b?`<div class="track"><div style="width:${Math.min(100,100*a/b)}%;background:${a>b?'#c16c57':colors[i]}"></div></div><small>${money(Math.abs(b-a))} ${a>b?'over budget':'left'}</small>`:''}</div>`
+ }).join('')+'</section>'
+}
+function budget(){
+ const m=month()
+ const inputs=cats.map(c=>field(c,c,db.allocations?.[m]?.[c]||'','number','min="0" step=".01" max="9999999999"')).join('')
+ form('Monthly budget',amount('Spending limit for '+fmt(day,{month:'long',year:'numeric'}),'limit',db.limits[m])+
+ '<details '+(page==='Budget'?'open':'')+'><summary>Optional category limits</summary>'+inputs+'</details><br>',v=>{
+ db.limits[m]=Number(v.limit)
+ db.allocations??={}
+ db.allocations[m]=Object.fromEntries(cats.map(c=>[c,Number(v[c])]))
+ save()
+ })
+}
+function addBillSeries(obj,n){
+ const start=date(obj.d)
+ for(let j=1;j<n;j++){
+ const last=new Date(start.getFullYear(),start.getMonth()+j+1,0)
+ last.setDate(Math.min(start.getDate(),last.getDate()))
+ db.items.push({...obj,d:iso(last),done:false})
+ }
+}
+function overdue(){
+ const old=sort(rows('Bill').filter(r=>!r.done&&r.d<today&&r.d.slice(0,7)<month()))
+ return old.length?`<details class="notice"><summary>${old.length} overdue from previous months · ${money(sum(old))}</summary>${list(old)}</details>`:''
+}
+function activity(){
+ const q=($('findTx')?.value||'').trim().toLowerCase(),type=$('typeTx')?.value||'All'
+ const filtered=sort(within(rows(tx+'|Bill')).filter(r=>(r.k!=='Bill'||r.done)&&(type==='All'||r.k===type)&&[r.name,r.c,r.a].join(' ').toLowerCase().includes(q))).reverse()
+ return list(filtered)
+}
+function activityPage(){
+ return stats()+`<br><section><h2>Monthly activity</h2><div class="flex wrap searchbar"><input class="grow" type="search" placeholder="Search name, category or amount" aria-label="Search transactions" id="findTx" oninput="$('matches').innerHTML=activity()"><select id="typeTx" aria-label="Transaction type" onchange="$('matches').innerHTML=activity()">${['All',...tx.split('|'),'Bill'].map(x=>'<option>'+x+'</option>').join('')}</select></div><div id="matches">${activity()}</div></section>`
+}
+function yearView(){
+ const year=day.slice(0,4),quarter=mode==='Quarter',start=quarter?Math.floor(date(day).getMonth()/3)*3:0
+ const cards=Array.from({length:quarter?3:12},(_,i)=>{
+ const m=year+'-'+pad(start+i+1),events=sort(within(rows('Task|Meal|Bill'),m)),t=totals(m)
+ return `<section>${topRow(fmt(m+'-01',{month:'long'}),btn(icon('right'),"day='"+m+"-01';mode='Month';render()",'active','Open month'))}
+ <p>${events.length} scheduled · ${events.filter(r=>r.k==='Bill'&&!r.done).length} unpaid bills</p>
+ <small>Income ${money(t.income)}</small><small>Expenses ${money(t.expenses)}</small>
+ ${events.slice(0,3).map(r=>btn(fmt(r.d)+' · '+esc(r.name),"day='"+r.d+"';mode='Day';render()",'event','Open day')).join('')}</section>`
+ }).join('')
+ return `<div class="flex between wrap"><h2>${quarter?'Q'+(start/3+1)+' · ':''}${year}</h2><div class="flex">${[-1,1].map(n=>btn(icon(n===1?'right':'left'),'move('+n*(quarter?3:12)+')','',n===1?'Next':'Previous')).join('')}</div></div><div class="tiles">${cards}</div>`
+}
+const library={
+ Planning:'Yearly goals|My priorities|First milestones;Year at a glance|Key months|Important dates;Yearly reflection|What worked|What to change;Quarterly plan|Three outcomes|Next steps;Monthly highlights|Favorite moments|Lessons;Monthly review|Wins and challenges|Next month;Weekly reset|What to finish|What can wait;Daily focus|Top three|Smallest first step;Key dates|Occasion|Preparation',
+ Lifestyle:'Wishlist|Item and price|Why I want it;Parcel tracker|Order and carrier|Tracking and delivery;Birthdays|Person|Gift ideas;Contacts|Contact details|Notes;Book log|Author and progress|Favorite passage;Movie log|Rating|Review;Watchlist|Where to watch|Recommendations;Trip planner|Destination and dates|Budget;Itinerary|Time and location|Transport;Packing checklist|Essentials|Extras;Cleaning log|Area cleaned|Next clean;Home inventory|Location|Value and warranty',
+ Wellness:'Meal ideas|Ingredients|Preparation;Grocery list|Fresh produce|Pantry and supplies;Recipe log|Ingredients|Method;Mood tracker|Mood and energy|What helped;Routine planner|Morning|Evening;Sleep tracker|Bedtime and wake time|Quality;Supplements|Item and time|Notes;Symptom log|Symptoms and timing|Context;Pain log|Location and intensity|Duration;Steps tracker|Steps and distance|Weekly goal;Cycle log|Cycle day|Observations;Water tracker|Glasses today|Daily goal;Workout log|Exercise and duration|How it felt',
+ 'Self-care':'Gratitude journal|Three good things|Why they matter;Daily gratitude|Today I appreciated|How I felt;Weekly gratitude|People and places|What to remember;Bucket list|Experience|First step;Favorite quotes|Quotation|Source;Letter to myself|Dear future me|Remember this;Vision board|What I imagine|Words and colors;Dream life|Ideal day|One small change;Dream journal|Dream details|Feelings;Joy list|Quick comforts|Things to plan',
+ Productivity:'To-do list|Essential|Optional;Time tracker|Start and end|Activity;Pomodoro log|Focus sessions|Breaks;Priority matrix|Urgent and important|Schedule or delegate;Appointment|Time and place|Questions;Meeting notes|Decisions|Action items;SMART goal|Specific measurable result|Deadline and plan;Long-term goals|Vision|Milestones;Project planner|Next steps|Where I left off;30-day challenge|Daily action|Progress',
+ Finance:'Money goals|Target amount|Next action;Sinking funds|Purpose and target|Contribution plan;Subscriptions|Renewal date and cost|Keep or cancel;Upcoming expenses|Expected cost|Due date;Emergency fund|Target balance|Monthly plan;Investment log|Holding and quantity|Cost and value;Installments|Purchase and balance|Payment dates;Spending reflection|What felt worthwhile|What to adjust',
+ Notes:'Free writing|Notes|Follow-up;Cornell notes|Cues and questions|Notes and summary;Outline|Headings|Supporting points;Mind map|Central idea|Branches;Brainstorm|Ideas|Shortlist;Lecture|Concepts|Questions;Study guide|Topics|Practice;Research|Sources|Findings;Reading notes|Key passages|Thoughts;Course notes|Lesson|Practice tasks;Vocabulary|Words|Meanings;Flashcards|Questions|Answers;Pros and cons|Pros|Cons;Decision log|Options|Decision and reason;Problem solving|Problem|Possible solutions;Timeline|Dates|Events;Checklist|To do|Completed;Interview|Questions|Responses;Call notes|Discussion|Follow-up;Idea bank|Ideas|Next experiment;Story plan|Characters|Plot;Writing draft|Draft|Edits;Design brief|Audience|Requirements;Content plan|Topics|Publishing dates;Event plan|Guests|Preparation;Gift ideas|Recipients|Ideas and costs;Travel journal|Places|Memories;Daily journal|Today|Tomorrow;Reflection|What happened|What I learned;Letter|Message|Closing'
+}
+const templates=Object.entries(library).flatMap(([group,s])=>s.split(';').map(x=>[group,...x.split('|')]))
+let book=0,folder=0
+const groups=Object.keys(library)
+const notebookName=i=>db.notebooks?.[i]||'Notebook '+(i+1)
+function notebook(){
+ const choices=templates.map(([group,name],i)=>group===groups[book]?`<option value="${i}">${name}</option>`:'').join('')
+ const notes=sort(rows('Note').filter(x=>x.folder===folder)).reverse()
+ return `<section><h2>My notebooks</h2>
+ <div class="flex wrap searchbar"><select class="grow" aria-label="Notebook" onchange="folder=Number(this.value);render()">${Array.from({length:12},(_,i)=>`<option value="${i}" ${folder===i?'selected':''}>${esc(notebookName(i))}</option>`).join('')}</select>${btn('Rename','renameBook()','active')}</div>
+ <details open><summary>Start from a template</summary>
+ <div class="flex wrap searchbar"><select aria-label="Template group" onchange="book=Number(this.value);render()">${groups.map((g,i)=>`<option value="${i}" ${i===book?'selected':''}>${g}</option>`).join('')}</select>
+ <select class="grow" aria-label="Template" id="template">${choices}</select>${btn('Use template',"noteForm(-1,Number($('template').value))",'active')}</div></details>
+ <small>Notebook entries stay separate from budget totals and calendar events.</small></section>
+ <div class="tiles">${notes.map(r=>`<section><small>${esc(templates[r.template][1])} · ${fmt(r.d,{month:'short',day:'numeric',year:'numeric'})}</small><h2>${esc(r.name)}</h2><p class="excerpt">${esc([r.body,r.more].filter(Boolean).join(' · '))}</p>${btn('Open','noteForm('+index(r)+')','active')}${btn('Duplicate','noteForm('+index(r)+',0,true)','plain')}</section>`).join('')}</div>${notes.length?'':'<p class="muted">Your saved notes will appear here.</p>'}`
+}
+function renameBook(){
+ form('Rename notebook',field('Name','name',notebookName(folder),'text','required maxlength="45"'),v=>{
+ db.notebooks??={};db.notebooks[folder]=v.name.trim();save()
+ })
+}
+function noteForm(i=-1,t=templates.findIndex(x=>x[1]==='Free writing'),copy=false){
+ const r=db.items[i]||{},template=r.template??t,[group,name,a,b]=templates[template]
+ const area=(label,key)=>`<label>${label}<textarea name="${key}">${esc(r[key])}</textarea></label>`
+ form(name,field('Title','name',copy?r.name+' (copy)':r.name||name)+field('Date','d',r.d||day,'date')+area(a,'body')+area(b,'more'),v=>{
+ const note={...v,a:0,k:'Note',template,folder}
+ if(copy||i<0)db.items.push(note);else db.items[i]=note
+ save()
+ },copy?-1:i)
+}
+function roundMoney(a){return Math.round(a*100)/100}
+function linkedTo(r){
+ return r.account?rows('Saving|Debt').find(x=>x.id===r.account):null
+}
+function accountOptions(type,current){
+ const saving=type==='Deposit',choices=rows(saving?'Saving':'Debt')
+ if(!saving&&type!=='Payment')return ''
+ return `<label>${saving?'Savings goal':'Debt'}<select name="account"><option value="">Unassigned</option>${choices.map(r=>`<option value="${r.id}" ${current===r.id?'selected':''}>${esc(r.name)} · ${fmt(r.d,{month:'short',year:'numeric'})}</option>`).join('')}</select></label>`
+}
+function accountView(saving,past,total){
+ const kind=saving?'Saving':'Debt',type=saving?'Deposit':'Payment',action=saving?'Add deposit':'Log payment'
+ const history=past(type),unlinked=history.filter(r=>!linkedTo(r))
+ const cards=past(kind).map(r=>{
+ const paid=sum(history.filter(x=>x.account===r.id)),balance=roundMoney(saving?r.a+paid:r.a-paid)
+ const goal=saving?r.target:r.a,current=saving?balance:paid
+ const pct=goal?Math.min(100,100*current/goal):0
+ return `<section class="account">
+ ${topRow(esc(r.name),btn('Edit',"edit('"+kind+"',"+index(r)+")",'link'))}
+ <div class="metric">${money(balance)}</div>
+ <div class="track"><div style="width:${pct}%"></div></div>
+ <small>${saving?money(goal)+' goal · '+(balance>=goal?'Goal reached':money(goal-balance)+' left'):money(paid)+' paid · '+(balance?'of '+money(goal):'Paid off')}</small>
+ ${saving||balance>0?btn(icon('plus',16)+action,"edit('"+type+"',-1,"+r.id+")",'active'):''}</section>`
+ }).join('')
+ return `<section>${topRow(saving?'Total savings':'Total debt',btn(action,"edit('"+type+"')",'active'))}
+ <div class="metric">${money(total)}</div><p>Through ${fmt(day,{month:'long',year:'numeric'})}. Opening balances do not count as monthly transactions.</p>
+ ${unlinked.length?'<div class="notice">'+money(sum(unlinked))+' in unassigned '+(saving?'deposits':'payments')+' affects only the combined balance. Open an entry below to assign it.</div>':''}</section>
+ <div class="tiles">${cards}</div>
+ <section><h2>${saving?'Deposit history':'Payment history'}</h2>${list(sort(history).reverse())}</section>`
+}
+function dashboardControls(){
+ const sample=demo?'<span>'+dot(colors[0])+'Sample data</span>'+btn('Open my planner →','switchMode()','active'):''
+ return `<div class="sampleTag">${sample}<div class="viewSwitch">${btn('Overview','db.simple=false;save()',db.simple?'':'active')}${btn('Focus view','db.simple=true;save()',db.simple?'active':'')}</div></div>`
+}
+function startSteps(){
+ if(demo||within(rows(tx+'|Bill')).length)return ''
+ return `<section class="startSteps"><h2>Start your month</h2><div class="flex wrap">${btn('Add income',"edit('Income')",'active')}${btn('Plan a bill',"edit('Bill')",'')}${btn(db.limits[month()]?'Review budget':'Set a budget','budget()','')}</div></section>`
+}
+function bannerArt(p){
+ return p.banner?`<img class="land customBanner" alt="" src="${p.banner}" style="object-position:center ${p.position}%">`:art
+}
+function dashboardHero(){
+ const t=totals(month()),gap=roundMoney(t.reserved-t.balance)
+ const old=rows('Bill').filter(r=>!r.done&&r.d<today&&r.d.slice(0,7)<month())
+ return dashboardControls()+`<div class="hero">${bannerArt(profile)}<div><h3 class="flex">${icon('Balance')} Safe to spend ${btn(icon('info',17),'explain()','plain','How this is calculated')}</h3><strong>${money(t.safe)}</strong><p>After this month’s bills and savings</p></div></div>`+
+ (gap>0?'<div class="warning">This month’s expenses, bills and deposits exceed income by '+money(gap)+'.</div>':'')+
+ (old.length?'<div class="warning">'+money(sum(old))+' in older overdue bills is outside this estimate. '+btn('Review bills',"go(\'Bills\')",'')+'</div>':'')+startSteps()
+}
+function focusView(bills,budget){
+ const due=bills.filter(r=>!r.done)
+ return dashboardHero()+'<div class="grid"><section>'+topRow('Next bills',link('Bills'))+
+ (due.length?list(due.slice(0,3)):'<p>No unpaid bills for this month.</p>')+'</section>'+budget+'</div>'
+}
+function finances(){
+let {safe,expenses}=totals(month()),limit=db.limits[month()]||0,bills=sort(within(rows('Bill'))),recent=sort(within(rows(tx+'|Bill')).filter(r=>r.k!=='Bill'||r.done)).reverse()
+let past=k=>rows(k).filter(r=>r.d.slice(0,7)<=month()),saved=sum(past('Saving|Deposit')),target=past('Saving').reduce((n,r)=>n+r.target,0),debt=roundMoney(sum(past('Debt'))-sum(past('Payment')))
+let budget=progress('Monthly budget',expenses,limit,'budget()'),savings=progress('Savings progress',saved,target,"go('Savings')")
+if(page==='Dashboard'&&db.simple)return focusView(bills,budget)
+if(page==='Dashboard')return dashboardHero()+`${stats()}<div class="grid">${bars()}${pie(expenses)}${budget}${savings}
+<section>${topRow('Recent transactions',link('Transactions'))}${list(recent.slice(0,5))}</section>
+<section>${topRow('Upcoming bills',link('Bills'))}${overdue()}${list(bills.filter(r=>!r.done).slice(0,5))}</section>
+<section>${topRow('Total savings',link('Savings'))}<div class="metric">${money(saved)}</div></section><section>${topRow('Total debt',link('Debt'))}<div class="metric">${money(debt)}</div></section></div>`
+if(page==='Budget')return budget+allocations()+`<div class="grid">${bars()}${pie(expenses)}</div>`
+if(page==='Transactions')return activityPage()
+if(page==='Bills')return stats()+overdue()+`<br><section><h2>${page==='Bills'?'Check a bill to record it as paid':'Monthly activity'}</h2>${list(page==='Bills'?bills:recent)}</section>`
+let saving=page==='Savings'
+return accountView(saving,past,saving?saved:debt)}
+const pages=['Dashboard','Transactions','Budget','Bills','Savings','Debt','Calendar','Habits','Meals','Brain dump','Notebooks'],kinds=['Expense','Expense','Budget','Bill','Saving','Debt','Task','Habit','Meal','Thought','Note']
+function planner(){
+if(page==='Notebooks')return notebook()
+const controls=['Day','Week','Month','Quarter','Year'].map(v=>btn(v,`mode='${v}';render()`,mode===v?'active':'plain')).join('')
+if(page==='Calendar'&&['Year','Quarter'].includes(mode))return '<section class="flex wrap">'+controls+'</section><br>'+yearView()
+if(page==='Brain dump')return '<section><h2>What’s on your mind?</h2><p>Capture a thought, then schedule it when you’re ready. Scheduled thoughts move to your calendar.</p>'+list(rows('Thought').reverse())+'</section>'
+let cal=page==='Calendar',habit=page==='Habits',view=cal?mode:'Week',first=date(view==='Month'?month()+'-01':day),offset=(first.getDay()+(db.sunday?0:6))%7
+if(view==='Week')first.setDate(first.getDate()-offset)
+let items=rows(cal?'Task|Meal|Bill':habit?'Habit':'Meal'),days=[],start=iso(first)
+for(let i=0;i<(view==='Week'?7:31);i++){
+let s=iso(first);if(view==='Month'&&!s.startsWith(month()))break
+let count=items.filter(r=>habit?r.checks.includes(s):r.d===s).length
+days.push(`<button onclick="day='${s}';render()" class="${day===s?'primary':''}">${first.getDate()}<div>${count?dot('#d99371'):'&nbsp;'}</div></button>`);first.setDate(first.getDate()+1)}
+let visible=habit?items:sort(items.filter(r=>view==='Week'?r.d>=start&&r.d<iso(first):r.d===day)).sort((a,b)=>(a.d+(a.time||'')).localeCompare(b.d+(b.time||'')))
+return `<section><div class="flex wrap">${cal?controls:''}${btn('Today','day=today;render()','')}<input aria-label="Selected date" style="width:auto;margin:0" type="date" value="${day}" onchange="if(this.value){day=this.value;render()}"></div>
+${view==='Day'?'<br>':'<div class="week">'+(db.sunday?['Sun','Mon','Tue','Wed','Thu','Fri','Sat']:['Mon','Tue','Wed','Thu','Fri','Sat','Sun']).map(x=>'<small>'+x+'</small>').join('')+(view==='Month'?'<div></div>'.repeat(offset):'')+days.join('')+'</div>'}
+<h2>${habit?'Daily habits · '+fmt(day):view==='Week'?fmt(start)+' – '+fmt(iso(new Date(first-86400000))):fmt(day,{weekday:'long',month:'long',day:'numeric'})}</h2>${list(visible)}</section>`}
+const stockLogo=`<svg width="42" height="46" viewBox="0 0 44 46"><circle cx="22" cy="16" r="12" fill="#e2a06f"/><path d="M2 18Q23 20 23 42Q3 39 2 18" fill="#779477"/><path d="M25 41Q25 19 43 13Q44 33 25 41" fill="#41634f"/></svg>`
+const themes={
+ Sage:['#34483b','#527762','#a8b5a0','#f8f5ef','#e4ebdf',0],
+ Lavender:['#56437b','#8268b0','#c4b4e3','#f6f3fc','#ebe4f9',150],
+ Ocean:['#214d69','#397898','#a6cbd8','#f1f7fa','#dceef6',90],
+ Rose:['#783d53','#ad627c','#e4b6bf','#fdf4f5','#f6e1e7',235],
+ Apricot:['#884526','#b86a3d','#e9bb8c','#fff6ed','#fbe7d5',-75],
+ Teal:['#195551','#35807b','#99c9ba','#f0f8f6','#d8efea',48]
+}
+function cleanProfile(p){
+ return {name:typeof p?.name==='string'&&p.name.trim()?p.name.trim().slice(0,40):'Dayleaf',
+ banner:typeof p?.banner==='string'&&/^data:image\/(?:jpeg|png|webp);base64,[a-zA-Z0-9+/=]+$/.test(p.banner)?p.banner:'',
+ position:Number.isFinite(p?.position)?Math.max(0,Math.min(100,p.position)):50,
+ logo:typeof p?.logo==='string'&&/^data:image\/png;base64,[a-zA-Z0-9+/=]+$/.test(p.logo)?p.logo:'',
+ theme:typeof p?.theme==='string'&&Object.hasOwn(themes,p.theme)?p.theme:'Sage',
+ dark:typeof p?.dark==='boolean'?p.dark:undefined}
+}
+let profile=cleanProfile()
+try{profile=cleanProfile(JSON.parse(localStorage.getItem('dayleafStyle')))}catch{}
+function brandMarkup(p){
+ const size=p.name.length>18?16:p.name.length>10?19:p.name.length>7?23:30
+ return (p.logo?`<img src="${p.logo}" alt="">`:stockLogo)+`<div style="font-size:${size}px">${esc(p.name)}<small>2027 LIFE PLANNER</small></div>`
+}
+function applyStyle(p){
+ const [accent,chart,soft,bg,tint,angle]=themes[p.theme],dark=p.dark??db.dark
+ document.body.classList.toggle('dark',dark)
+ const vars={accent,chart,deep:accent,mist:tint,angle:angle+'deg',
+ bg:dark?'color-mix(in srgb,'+accent+' 27%,#101216)':bg,
+ paper:dark?'color-mix(in srgb,'+accent+' 38%,#1c2025)':'white',
+ tint:dark?'color-mix(in srgb,'+accent+' 75%,#393e46)':tint,
+ ink:dark?'#f6f6f6':accent,muted:dark?'#cbd1d4':'#60666a'}
+ for(const [k,v] of Object.entries(vars))document.body.style.setProperty('--'+k,v)
+ colors[0]=chart;colors[1]=soft
+}
+function storeProfile(p){
+ profile=cleanProfile(p)
+ try{localStorage.setItem('dayleafStyle',JSON.stringify(profile))}catch{alert('Could not save appearance locally. Export a backup to keep your changes.')}
+}
+function render(){
+applyStyle(profile)
+document.title=profile.name+' — 2027 Advanced Life Planner'
+$('nav').innerHTML=`<div class="brand">${brandMarkup(profile)}</div>
+${pages.map((p,i)=>(i===1?'<div class="cap">Finances</div>':i===6?'<div class="cap">Life planner</div>':'')+btn(icon(p)+p,`go('${p}')`,p===page?'active':'plain')).join('')}
+<div style="margin-top:auto;padding-top:28px">${currentLock()?.type?btn(icon('Lock')+'Lock now','lockNow()'):btn(icon('Lock')+'App Lock','openAppLock()')}${btn(icon('Settings')+'App Settings','settings()')}<hr style="border:0;border-top:1px solid var(--line)">${btn('<span>'+ (demo?'Sample planner<small>Start my planner →</small>':'My planner<small>View sample →</small>')+'</span>','switchMode()','active')}</div>`
+let i=pages.indexOf(page),k=kinds[i],label=['Add transaction','Add transaction','Set budget','Add bill','Add savings goal','Add debt','Add task','Add habit','Add meal','Add thought','New note'][i]
+$('app').innerHTML=`<header><div class="flex">${btn(icon('menu'),'menu()','mobile','Menu')}<h1>${i?page:'Financial overview'}</h1></div><div class="flex actions">${i>=9?'':picker()}${btn(icon('plus',18)+label,i===10?'noteForm()':i===2?'budget()':`edit('${k}')`,'primary')}</div></header>${i<6?finances():planner()}`}
+const modal=$('modal')
+function popup(title,html){modal.innerHTML=topRow(title,btn(icon('close'),'modal.close()','plain','Close'))+html;modal.showModal()}
+function form(title,html,submit,i=-1){
+popup(title,`<form>${html}<div class="flex between">${i>=0?btn('Delete',`removeItem(${i})`,'plain danger'):'<span></span>'}<button class="primary">Save</button></div></form>`)
+modal.querySelector('form').onsubmit=e=>{e.preventDefault();submit(Object.fromEntries(new FormData(e.target)))}
+}
+function debtCovered(i,replacement){
+ const entries=db.items.filter((x,j)=>i!==j&&['Debt','Payment'].includes(x.k))
+ if(replacement&&['Debt','Payment'].includes(replacement.k))entries.push(replacement)
+ let cents=0
+ const ordered=entries.sort((a,b)=>a.d.localeCompare(b.d)||a.k.localeCompare(b.k))
+ for(const entry of ordered){
+ cents+=Math.round(entry.a*100)*(entry.k==='Debt'?1:-1)
+ if(cents<0)return false
+ }
+ return true
+}
+function removeItem(i){
+ const item=db.items[i]
+ if(item.id&&db.items.some(r=>r.account===item.id))return alert('Reassign or delete the linked entries before deleting this balance.')
+ if(item.k==='Debt'&&!debtCovered(i))return alert('Review unassigned payments before deleting this debt.')
+ if(confirm('Delete this entry?')){db.items.splice(i,1);save()}
+}
+const field=(title,n,v,type='text',extra='required')=>`<label>${title}<input name="${n}" type="${type}" value="${esc(v)}" ${extra}></label>`
+const amount=(title,n,v,min=.01)=>field(title,n,v,'number',`required step=".01" min="${min}" max="9999999999"`)
+const select=(title,n,v,opts)=>`<label>${title}<select name="${n}">${opts.map(x=>`<option ${v===x?'selected':''}>${x}</option>`).join('')}</select></label>`
+function edit(k,i=-1,selected=0){
+let r=db.items[i]||{d:day},financial=['Expense','Income','Payment','Deposit','Bill','Saving','Debt'].includes(k),transaction=tx.split('|').includes(k),opening=['Saving','Debt'].includes(k)
+form((i<0?'New ':r.k!==k?'Schedule as ':'Edit ')+(transaction?'transaction':k==='Saving'?'savings goal':k.toLowerCase()),
+(transaction?select('Type','k',k,tx.split('|'))+'<div id="accountPicker"></div>':'')+
+(k==='Thought'?`<label>Thought<textarea name="name" required>${esc(r.name)}</textarea></label>`:field('Name','name',r.name,'text','required pattern=".*\\S.*"'))+
+(financial?amount(opening?'Opening balance':'Amount','a',r.a,opening?0:.01):'')+
+(k==='Saving'?amount('Goal amount','target',r.target):'')+
+(transaction||k==='Bill'?select('Spending category (expenses and bills)','c',r.c||'Other',cats):k==='Meal'?select('Meal','c',r.c,['Breakfast','Lunch','Dinner','Snack']):'')+
+(!['Habit','Thought'].includes(k)?field(k==='Bill'?'Due date':'Date','d',r.d,'date'):'')+
+(k==='Bill'&&i<0?select('Monthly occurrences including this bill','repeat','1',['1','2','3','6','12'])+'<small>Each occurrence can be edited separately.</small>':'')+
+(k==='Task'?field('Time (optional)','time',r.time,'time',''):''),
+v=>{
+ let obj={k,d:r.d,a:0,done:!!r.done,checks:r.checks||[],...v}
+ obj.a=Number(v.a||0);obj.target=Number(v.target||0)
+ if(['Payment','Deposit','Income'].includes(obj.k))obj.c=obj.k==='Payment'?'Other':''
+ if(opening){
+ obj.id=r.id||rows('Debt|Saving').reduce((n,x)=>Math.max(n,x.id||0),0)+1
+ const linked=db.items.filter(x=>x.account===obj.id)
+ if(linked.some(x=>x.d<obj.d))return alert('Choose an opening date on or before the first linked entry.')
+ if(k==='Debt'&&sum(linked)>obj.a)return alert('The opening balance must cover the payments already recorded.')
+ }
+ if(obj.account){
+ obj.account=Number(obj.account)
+ const parent=linkedTo(obj)
+ if(!parent||parent.d>obj.d)return alert('Choose a date on or after the opening balance.')
+ if(obj.k==='Payment'){
+ const remaining=roundMoney(parent.a-sum(rows('Payment').filter(x=>x!==r&&x.account===parent.id)))
+ if(obj.a>remaining)return alert('This payment exceeds the outstanding balance of '+money(remaining)+'.')
+ }
+ }
+ if(['Payment','Debt'].includes(obj.k)&&!debtCovered(i,obj))return alert('Payments would exceed recorded debt. Check your opening balances, dates and unassigned payments.')
+ if(i<0)db.items.push(obj);else db.items[i]=obj
+ if(k==='Bill'&&i<0)addBillSeries(obj,Number(v.repeat))
+ day=obj.d
+ if(r.k==='Thought'&&k==='Task')page='Calendar'
+ save()
+ },i)
+ if(transaction){
+ const f=modal.querySelector('form'),type=f.elements.k
+ function updateFields(){
+ $('accountPicker').innerHTML=accountOptions(type.value,selected||r.account)
+ f.elements.c.closest('label').hidden=type.value!=='Expense'
+ }
+ type.onchange=updateFields;updateFields()
+ const account=f.elements.account
+ if(selected&&account)f.elements.name.value=rows('Debt|Saving').find(x=>x.id===selected)?.name||''
+ }
+}
+
+function explain(){
+ const t=totals(month()),due=sum(within(rows('Bill')).filter(r=>!r.done)),savings=sum(within(rows('Deposit')))
+ const values=[['Income',t.income],['Paid expenses and debt payments',-t.expenses],['Unpaid bills',-due],['Savings deposits',-savings],['Safe to spend',t.safe]]
+ popup('Safe to spend',values.map(([label,a])=>'<div class="summaryLine"><span>'+label+'</span><b>'+money(a||0)+'</b></div>').join('')+
+ '<p>This estimate uses every entry in the selected month, including future dates. It excludes previous months and stops at zero. Your budget limit is tracked separately.</p>')
+}
+function switchMode(){try{localStorage[modeKey]=demo?'personal':'example';read();day=demo&&today<'2027'?'2027-01-15':today;go('Dashboard')}catch{alert('Enable browser storage to switch planners.')}}
+function resetPlanner(){
+ const message=demo
+ ? 'Reset the sample planner? Your changes to the sample will be replaced with fresh examples. Your personal planner stays untouched.'
+ : 'Reset your personal planner? This permanently removes all entries, budgets and notebooks from this planner. Export a backup first if you want to keep them.'
+ if(!confirm(message+'\n\nSaved settings will stay. Unsaved changes will be discarded.'))return
+ const previousDay=day
+ day=demo&&today<'2027'?'2027-01-15':today
+ const fresh=demo?sample():blank()
+ for(const setting of ['currency','dark','sunday','simple'])fresh[setting]=db[setting]
+ try{
+  localStorage.setItem(key(),JSON.stringify(fresh))
+ }catch{
+  day=previousDay
+  alert('Reset failed. Your data is unchanged. Check browser storage and try again.')
+  return
+ }
+ db=fresh
+ prepareAccounts()
+ folder=book=0
+ mode='Month'
+ go('Dashboard')
+}
+function openAppLock(){
+ if(locked||!started)return
+ document.body.classList.remove('open')
+ if(!modal.open)settings()
+ const panel=$('lockOptions')
+ if(panel){
+ modal.scrollTop=0
+ panel.querySelector('button')?.focus({preventScroll:true})
+ }
+}
+window.addEventListener('hashchange',()=>{if(location.hash==='#app-lock')openAppLock()})
+function settings(){
+ const draft={...profile,dark:profile.dark??db.dark}
+ const choices=Object.entries(themes).map(([name,palette])=>`<label><input type="radio" name="palette" value="${name}" ${draft.theme===name?'checked':''}><i style="background:linear-gradient(120deg,${palette[1]} 50%,${palette[2]} 50%)"></i>${name}</label>`).join('')
+ form('App Settings',`
+ <div id="lockOptions">${lockPanel()}</div>
+ <div style="margin:14px 0;padding:14px;background:var(--tint);border-radius:14px">
+ <h3>Backup & restore</h3>
+ <small style="margin:6px 0 12px">${demo?'Sample':'Personal'} planner · Keep your JSON backup private.</small>
+ <div class="flex wrap">${btn('Restore backup',"$('upload').click()",'primary')}${btn('Export backup','backup()','')}</div>
+ <input id="upload" type="file" hidden accept=".json,application/json">
+ <small role="status" id="restoreStatus"></small>
+ <div style="border-top:1px solid var(--line);margin-top:12px;padding-top:12px">
+ ${btn(demo?'Reset sample planner':'Reset personal planner','resetPlanner()','danger')}
+ <small style="margin-top:6px">${demo?'Bring back the original sample entries.':'Clear all personal entries, budgets and notebooks.'} Saved settings stay unchanged.</small>
+ </div>
+ </div>
+ <div id="preview" class="brand"></div>
+ ${field('Planner name','plannerName',draft.name,'text','required maxlength="40" pattern=".*\\S.*"')}
+ <div class="flex wrap">${btn('Upload logo',"$('logoFile').click()",'active')}${btn('Reset logo',"$('logoFile').resetLogo()",'link')}</div>
+ <input id="logoFile" type="file" hidden accept="image/png,image/jpeg,image/webp">
+ <small id="logoStatus" role="status">PNG, JPG or WebP</small>
+ <h3 style="margin-top:18px">Safe to spend banner</h3>
+ <div class="hero" id="bannerPreview"></div>
+ <div class="flex wrap">${btn('Upload banner',"$('bannerFile').click()",'active')}${btn('Reset banner',"$('bannerFile').resetBanner()",'link')}</div>
+ <input hidden type="file" id="bannerFile" accept="image/png,image/jpeg,image/webp">
+ <small id="bannerStatus" role="status">Choose a wide PNG, JPG or WebP image.</small>
+ <label id="bannerPosition">Vertical position<input type="range" min="0" max="100" value="${draft.position}" name="position"></label>
+ <h3 style="margin-top:18px">Color theme</h3><div class="swatches">${choices}</div>
+ ${select('Appearance','appearance',draft.dark?'Dark':'Light',['Light','Dark'])}
+ <small>Name, logo, banner and theme apply to both planners on this device.</small>
+ ${select('Week starts on','start',db.sunday?'Sunday':'Monday',['Monday','Sunday'])}
+ ${select('Currency (no conversion)','currency',db.currency,['USD','PKR','GBP','EUR','AUD','CAD','INR','AED','NZD','PHP','ZAR','JPY'])}
+ <br>`,v=>{
+ draft.name=v.plannerName.trim();db.sunday=v.start==='Sunday';db.currency=v.currency;db.dark=draft.dark;storeProfile(draft);save()
+ })
+ const f=modal.querySelector('form'),submit=f.querySelector('button:not([type])')
+ $('upload').onchange=restoreBackup
+ modal.scrollTop=0
+ function preview(){
+ draft.theme=f.elements.palette.value
+ draft.dark=f.elements.appearance.value==='Dark'
+ draft.name=f.elements.plannerName.value.trim()||'Dayleaf'
+ $('preview').innerHTML=brandMarkup(draft)
+ applyStyle(draft)
+ }
+ f.oninput=preview
+ modal.addEventListener('close',()=>applyStyle(profile),{once:true})
+ function showBanner(){
+ $('bannerPreview').innerHTML=bannerArt(draft)+'<div>Safe to spend<strong>'+money(0)+'</strong></div>'
+ $('bannerPosition').hidden=!draft.banner
+ f.elements.position.value=draft.position
+ }
+ f.elements.position.oninput=()=>{
+ draft.position=Number(f.elements.position.value)
+ $('bannerPreview').querySelector('img').style.objectPosition='center '+draft.position+'%'
+ }
+ let loading=0
+ function imagePicker(key){
+ const file=$(key+'File'),status=$(key+'Status'),banner=key==='banner'
+ let version=0
+ file[banner?'resetBanner':'resetLogo']=()=>{
+ version++;draft[key]='';status.textContent='Default '+key+' selected'
+ if(banner){draft.position=50;showBanner()}else preview()
+ }
+ file.onchange=async()=>{
+ const image=file.files[0]
+ if(!image)return
+ const request=++version
+ file.value='';loading++;submit.disabled=true;status.textContent='Loading '+key+'…'
+ const url=URL.createObjectURL(image)
+ try{
+ if(!['image/png','image/jpeg','image/webp'].includes(image.type))throw Error()
+ const img=new Image();img.src=url;await img.decode()
+ if(!file.isConnected||!modal.open||request!==version)return
+ const canvas=document.createElement('canvas'),scale=banner?Math.min(1,1800/img.width,1200/img.height):144/Math.max(img.width,img.height)
+ canvas.width=Math.max(1,Math.round(img.width*scale));canvas.height=Math.max(1,Math.round(img.height*scale))
+ canvas.getContext('2d').drawImage(img,0,0,canvas.width,canvas.height)
+ draft[key]=banner?canvas.toDataURL('image/webp',.84):canvas.toDataURL('image/png')
+ if(banner){draft.position=50;showBanner()}else preview()
+ status.textContent='Image ready. Press Save to apply.'
+ }catch{if(request===version)status.textContent='Choose a readable PNG, JPG or WebP image.'}
+ finally{URL.revokeObjectURL(url);submit.disabled=--loading>0}
+ }
+ }
+ imagePicker('logo');imagePicker('banner');showBanner()
+ preview()
+}
+function backup(){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({...db,profile})],{type:'application/json'}));a.download=key()+'-'+today+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
+async function restoreBackup(event){
+const upload=event.target,file=upload.files[0],status=$('restoreStatus')
+if(!file)return
+upload.value=''
+const old=db,oldProfile=profile,oldDay=day
+let writing=false
+try{
+let x=JSON.parse(await file.text())
+if(!upload.isConnected||!modal.open)return
+if(!Array.isArray(x.items)||Array.isArray(x.limits))throw Error()
+if(x.allocations&&!Object.values(x.allocations).every(m=>m&&Object.values(m).every(a=>Number.isFinite(a)&&a>=0)))throw Error()
+if(x.notebooks&&typeof x.notebooks!=='object')throw Error()
+if(!x.limits||typeof x.limits!=='object'||!Object.values(x.limits).every(Number.isFinite)||typeof x.currency!=='string'||!x.items.every(r=>[...kinds,...tx.split('|')].includes(r.k)&&r.k!=='Budget'&&(r.k!=='Note'||(Number.isInteger(r.template)&&templates[r.template]&&Number.isInteger(r.folder)&&r.folder>=0&&r.folder<12))&&typeof r.name==='string'&&Number.isFinite(r.a)&&r.a>=0&&/^\d{4}-\d\d-\d\d$/.test(r.d)&&iso(date(r.d))===r.d&&(r.k!=='Habit'||Array.isArray(r.checks))&&(r.k!=='Saving'||Number.isFinite(r.target))))throw Error()
+new Intl.NumberFormat('en',{style:'currency',currency:x.currency})
+const ids=new Set()
+for(const r of x.items){
+ if(r.id!==undefined&&(!Number.isSafeInteger(r.id)||r.id<1||r.id>1000000000||ids.has(r.id)))throw Error()
+ if(r.id)ids.add(r.id)
+ if(r.account&&!Number.isSafeInteger(r.account))throw Error()
+}
+const target=demo?'sample':'personal'
+if(!confirm('Restore '+file.name+' to the '+target+' planner?\n\n'+x.items.length+' entries · '+x.currency+'\nThis replaces the current '+target+' data and any included appearance settings. Export a backup first if you want to keep them.'))return
+const restoredProfile=x.profile?cleanProfile(x.profile):null
+delete x.profile
+db=x
+prepareAccounts()
+if(x.items.length&&!within(x.items).length)day=sort(x.items).at(-1).d
+writing=true
+localStorage.setItem(key(),JSON.stringify(db))
+if(restoredProfile)storeProfile(restoredProfile)
+go('Dashboard')
+alert('Restored '+x.items.length+' entries to your '+target+' planner.')
+}catch{
+db=old;profile=oldProfile;day=oldDay
+status.textContent=writing?'Could not save the backup. Check browser storage and try again.':'Choose a valid Dayleaf JSON backup. Your planner has not changed.'
+}
+}
+const lockKey='dayleaf-screen-lock-v1'
+const gate=document.createElement('dialog')
+gate.id='privacyGate'
+gate.setAttribute('aria-labelledby','gateTitle')
+document.body.append(gate)
+let started=false,locked=false,revision=0,idleTimer,hiddenAt=0,failures=0,blockedUntil=0
+function currentLock(){
+ try{return JSON.parse(localStorage.getItem(lockKey))}
+ catch{return {error:true}}
+}
+function startPlanner(){
+ if(started)return
+ read()
+ if(!demo)day=today
+ render()
+ started=true
+ if(location.hash==='#app-lock')openAppLock()
+}
+function lockPanel(){
+ const saved=currentLock(),unavailable=saved?.error||!window.crypto?.subtle
+ const status=unavailable?'Unavailable':saved?'On · '+saved.type:'Off'
+ const actions=saved?.type
+ ?btn('Lock now','lockNow()','primary')+btn('Change lock',"manageLock('change')",'')+btn('Remove lock',"manageLock('remove')",'link')
+ :btn('Set PIN',"manageLock('PIN')",'primary')+btn('Set pattern',"manageLock('Pattern')",'')
+ return `<section class="lockPanel" aria-label="App Lock">
+ <div class="flex between wrap"><h3 class="flex">${icon('Lock')} App Lock</h3><b>${status}</b></div>
+ ${unavailable?'<small>PIN and pattern require browser storage and Web Crypto. Open the extracted file in Chrome or use an HTTPS connection.</small>':
+ `<div class="flex wrap lockActions">${actions}</div><small>Locks on reopening or after 5 minutes of inactivity. Applies to this browser only. Data and backups stay unencrypted.</small>`}
+ </section>`
+}
+async function verifier(code,salt){
+ const material=await crypto.subtle.importKey('raw',new TextEncoder().encode(code),'PBKDF2',false,['deriveBits'])
+ const digest=await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:new Uint8Array(salt),iterations:600000},material,256)
+ return btoa(String.fromCharCode(...new Uint8Array(digest)))
+}
+function scheduleLock(){
+ clearTimeout(idleTimer)
+ if(!locked&&started&&currentLock()?.type&&!document.hidden)idleTimer=setTimeout(lockNow,300000)
+}
+for(const event of ['pointerdown','keydown','input','wheel','touchmove'])document.addEventListener(event,scheduleLock,{passive:true})
+document.addEventListener('visibilitychange',()=>{
+ if(document.hidden)hiddenAt=Date.now()
+ else if(hiddenAt&&Date.now()-hiddenAt>=300000)lockNow()
+ else scheduleLock()
+})
+window.addEventListener('pageshow',e=>{if(e.persisted)lockNow()})
+window.addEventListener('storage',e=>{
+ if(e.key===lockKey||e.key===null){
+ if(currentLock())lockNow(true)
+ else location.reload()
+ }
+})
+function lockNow(force=false){
+ if(!currentLock()?.type||(locked&&!force))return
+ locked=true
+ document.body.classList.add('screenLocked')
+ document.body.classList.remove('open')
+ manageLock('unlock')
+}
+function patternInput(){
+ const board=$('patternBoard'),points=[],svg=board.querySelector('polyline')
+ let drag=null
+ function draw(){
+ for(const dot of board.querySelectorAll('button'))dot.setAttribute('aria-pressed',String(points.includes(dot.value)))
+ svg.setAttribute('points',points.map(n=>[(n-1)%3*100+50,Math.floor((n-1)/3)*100+50].join(',')).join(' '))
+ $('patternCount').textContent=points.length+' of 9 dots selected'
+ }
+ function add(dot){if(dot&&!points.includes(dot.value)){points.push(dot.value);draw()}}
+ function hit(e){
+ const rect=board.getBoundingClientRect(),x=(e.clientX-rect.left)*3/rect.width,y=(e.clientY-rect.top)*3/rect.height
+ if(x>=0&&y>=0&&x<3&&y<3&&Math.hypot(x%1-.5,y%1-.5)<.39)add(board.querySelectorAll('button')[Math.floor(y)*3+Math.floor(x)])
+ }
+ board.onpointerdown=e=>{if(e.button!==0||drag!==null)return;drag=e.pointerId;board.setPointerCapture(drag);hit(e)}
+ board.onpointermove=e=>{if(drag===e.pointerId)hit(e)}
+ board.onlostpointercapture=()=>drag=null
+ board.onclick=e=>{if(e.detail===0)add(e.target.closest('button'))}
+ function clear(){points.length=0;draw()}
+ $('clearPattern').onclick=clear
+ return {value:()=>points.join(''),clear}
+}
+function manageLock(action){
+ const original=currentLock(),required=action==='unlock'
+ let type=original?.type||action,step=original?'verify':'new',first=''
+ const token=++revision
+ if(!gate.open)gate.showModal()
+ gate.oncancel=e=>{e.preventDefault();if(!required)finish()}
+ function finish(){
+ revision++;first=''
+ gate.close();gate.replaceChildren()
+ if(required){
+ locked=false;document.body.classList.remove('screenLocked');startPlanner()
+ }
+ if($('lockOptions'))$('lockOptions').innerHTML=lockPanel()
+ if(started)render()
+ scheduleLock()
+ }
+ function show(){
+ if(original?.error||!window.crypto?.subtle){
+ gate.innerHTML='<h2 id="gateTitle">Screen lock unavailable</h2><p>Allow browser storage and open this planner in a supported browser using HTTPS or a local file.</p>'
+ return
+ }
+ if(step==='choose'){
+ gate.innerHTML='<h2 id="gateTitle">Choose a new lock</h2><p>Keep your new code somewhere safe.</p><div class="flex wrap"><button>PIN</button><button>Pattern</button><button>Cancel</button></div>'
+ gate.querySelectorAll('button').forEach(b=>b.onclick=()=>{if(b.textContent==='Cancel')return finish();type=b.textContent;step='new';show()})
+ return
+ }
+ const pin=type==='PIN',title=required?'Planner locked':step==='verify'?'Confirm current lock':step==='new'?'Set '+type:'Confirm '+type
+ gate.innerHTML=`<h2 id="gateTitle">${title}</h2><p>${step==='repeat'?'Repeat the same code. ':''}${pin?'Enter a 4–12 digit PIN.':'Tap or drag through 4–9 different dots in order.'}</p>
+ <form autocomplete="off">${pin?'<input aria-label="PIN" type="password" inputmode="numeric" autocomplete="off" maxlength="12" required>':
+ `<div id="patternBoard"><svg viewBox="0 0 300 300" aria-hidden="true"><polyline stroke="currentColor" stroke-width="5" fill="none"/></svg>${Array.from({length:9},(_,i)=>'<button type="button" aria-label="Dot '+(i+1)+'" aria-pressed="false" value="'+(i+1)+'"></button>').join('')}</div><div class="flex between"><small id="patternCount">0 of 9 dots selected</small><button type="button" id="clearPattern">Clear</button></div>`}
+ <p role="alert" id="lockMessage"></p>
+ <div class="flex between">${required?'':'<button type="button" id="cancelLock">Cancel</button>'}<button type="submit" class="primary">${required?'Unlock':step==='repeat'?'Save lock':step==='verify'&&action==='remove'?'Remove lock':'Continue'}</button></div></form>
+ ${step==='new'?'<p>Keep a separate backup. There is no email recovery.</p>':''}`
+ const input=gate.querySelector('input'),pattern=pin?null:patternInput(),message=$('lockMessage'),submit=gate.querySelector('[type=submit]')
+ if(!required)$('cancelLock').onclick=finish
+ if(pin)input.focus()
+ gate.querySelector('form').onsubmit=async e=>{
+ e.preventDefault()
+ if(submit.disabled)return
+ const code=pin?input.value:pattern.value()
+ if(!/^\d{4,12}$/.test(code)){message.textContent=pin?'Use 4–12 digits.':'Select at least four dots.';return}
+ if(step==='new'){first=code;step='repeat';show();return}
+ if(step==='repeat'&&code!==first){step='new';first='';show();$('lockMessage').textContent='Codes did not match. Start again.';return}
+ if(step==='verify'&&Date.now()<blockedUntil){message.textContent='Try again in '+Math.ceil((blockedUntil-Date.now())/1000)+' seconds.';return}
+ submit.disabled=true
+ try{
+ const salt=step==='verify'?original.salt:Array.from(crypto.getRandomValues(new Uint8Array(16)))
+ const hash=await verifier(code,salt)
+ if(token!==revision)return
+ if(step==='verify'){
+ if(hash!==original.hash){
+ if(pin){input.value='';input.focus()}else pattern.clear()
+ if(++failures>=5){failures=0;blockedUntil=Date.now()+30000;message.textContent='Please wait 30 seconds.'}
+ else message.textContent='Incorrect code. Try again.'
+ return
+ }
+ failures=0;blockedUntil=0
+ if(action==='change'){step='choose';show();return}
+ if(action==='remove')localStorage.removeItem(lockKey)
+ }else localStorage.setItem(lockKey,JSON.stringify({type,salt,hash}))
+ finish()
+ }catch{message.textContent='Could not process the lock. Check browser storage and try again.'}
+ finally{submit.disabled=false}
+ }
+ }
+ show()
+}
+const initialLock=currentLock()
+if(initialLock&&!initialLock.error)lockNow()
+else startPlanner()
+if(location.protocol!=='file:' && 'serviceWorker' in navigator){
+  navigator.serviceWorker.register('./offline.js').catch(()=>console.warn('Offline cache unavailable. Keep a local copy of index.html.'))
+}
+</script></body></html>
+
+
+
+
+
+

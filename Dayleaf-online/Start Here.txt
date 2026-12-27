@@ -1,0 +1,114 @@
+﻿DAYLEAF   /   2027 Advanced Life Planner
+
+Extract this folder and keep it in a permanent location. Open index.html
+in a browser with JavaScript and local storage enabled. No sign-in or
+internet connection is needed for the downloaded file. File preview apps
+may disable scripts or storage. On a phone, use a supported browser or
+a hosted copy. The menu button opens the sidebar on small screens.
+
+The standard and demo editions start with examples. Select Open my planner to start your own. The buyer edition opens your personal planner first.
+The two planners save separately. Choose your currency in Settings before
+entering amounts. Changing the currency only changes the display.
+
+1. Choose a month and add your income. Set a spending limit in Budget.
+2. Add bills with their due dates. Check each paid bill once. This
+   records the expense in its due month. For a different payment month,
+   change the date. For repeats, choose the number of monthly occurrences when adding a bill.
+3. Add opening balances in Savings and Debt. Log new deposits and debt
+   payments separately. Use the button on a goal or loan to link the entry.
+   Tap a record's name to edit or delete it.
+4. Check Safe to spend for the selected month. This uses entered income
+   less expenses, savings deposits and outstanding bills, down to zero.
+   It excludes previous months, opening balances and unentered payments.
+   Reminders appear inside the planner. Check past months for older bills.
+5. Capture ideas in Brain dump. Schedule one to move it to Calendar.
+   Meals and bills also appear there. Use Habits to check off each day.
+
+Keep your data safe
+
+Data stays in the current browser profile. Use one tab at a time.
+Private browsing, moving the file, changing browsers or clearing site
+data can lose access to your entries. Test saving by adding an entry
+and reopening the same file. In Settings, export a backup regularly.
+Keep the JSON private. To transfer devices, open the personal planner
+on the new device and restore the backup. Restore replaces that planner.
+There is no automatic cloud sync.
+
+Optional hosting
+
+Serve index.html and offline.js together over HTTPS in a dedicated folder.
+Visit index.html online first and allow the offline cache to finish.
+The downloaded HTML works on its own without offline.js.
+
+Personalize your planner
+
+Open Settings from the sidebar. Edit Planner name, upload a PNG, JPG or
+WebP logo, choose a color theme and select Light or Dark. Press Save.
+Reset logo restores the original artwork. The appearance applies to
+both planners in this browser. Backups include the saved appearance.
+
+Explore your budget
+
+Select a bar pair to open that month's transactions. Select a category
+in the chart legend to see the matching expenses. Search transactions
+by name, category or amount. Select Budget, then Edit limits to assign
+a monthly limit and optional amounts for individual categories. Limits
+help you compare plans with spending, without deducting money.
+
+Monthly bill repeats include the first due date. A date that does not
+exist in a shorter month moves to that month's last day. Each bill is
+independent. Edit or delete each occurrence individually. Earlier unpaid
+bills appear in a separate reminder and do not reduce this month's total.
+
+Plan your year
+
+Calendar offers Day, Week, Month, Quarter and Year views. Open a month
+from the year or quarter to see the calendar. Change the first day of
+the week in Settings. In Notebooks, choose one of 12 sections and rename
+it. Select a group and template, then Use template. Open a saved note to
+edit or delete it, or duplicate it for a fresh copy. The 92 templates
+are guided text entries. Finance notes do not change your dashboard.
+
+Choose your dashboard
+
+Overview shows your charts and financial totals. Focus view keeps the
+safe-to-spend amount, next three unpaid bills and spending limit in view.
+Select Overview to return. Use the information icon beside Safe to spend
+to see the calculation. Future entries in the selected month are included.
+A shortfall appears separately when the result would be negative.
+
+Track separate savings goals and loans
+
+Create a savings goal or debt with its starting balance and opening date.
+Use Add deposit or Log payment on the matching card. The entry date must
+be on or after the opening date. For a loan, record the amount that
+reduces the balance. Record interest and fees as separate expenses.
+The app does not calculate interest. Do not log the same payment again
+as a paid bill.
+
+Earlier deposits and payments without a goal or loan remain in your
+combined totals. Open an entry in its history, select the matching goal
+or loan and save. Reassign linked entries before deleting a balance.
+
+
+Reset your planner
+
+In Settings, export a backup first. Reset personal planner clears your entries, budgets and notebooks after confirmation. Reset sample planner restores the examples. Only the active planner changes. Saved settings stay in place.
+
+In Settings, find Safe to spend banner and select Upload banner. Choose a wide PNG, JPG or WebP image, adjust Vertical position and press Save. Reset banner followed by Save restores the landscape. The saved banner appears in both planners in this browser and is included in new backups.
+
+Screen lock
+
+Export a backup first. Open App Settings. Under App Lock, select Set PIN or Set pattern.
+Enter 4 to 12 digits or tap or drag across 4 to 9 different dots in
+order. Repeat to save. This takes effect immediately. Choose Lock now
+in the sidebar or Settings. The planner also locks on reopening or after
+five minutes of inactivity. Use Change lock or Remove lock in Settings
+and enter the current code. Keep your code safe. There is no email recovery.
+
+This is a local screen lock for both planners in this browser. It is not
+a website login. It does not encrypt browser storage or backups. Other
+devices, browser profiles or separate local files can have different
+locks. Your code is not included in exported backups. Use a browser with
+local storage and Web Crypto available. For hosted use, serve over HTTPS.
+

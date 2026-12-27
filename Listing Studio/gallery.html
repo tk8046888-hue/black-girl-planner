@@ -1,0 +1,42 @@
+﻿<!doctype html><meta charset="utf-8"><style>
+*{box-sizing:border-box}body{margin:0;overflow:hidden;color:#243d33;font:24px 'Segoe UI',sans-serif}main{width:1250px;height:1000px;overflow:hidden;position:relative;transform-origin:0 0;isolation:isolate;background:#f9f5eb}
+.head{position:absolute;top:40px;left:70px;right:70px;display:flex;align-items:center;justify-content:space-between;font-weight:600;font-size:15px;letter-spacing:3px;text-transform:uppercase}
+.logo{display:flex;align-items:center;gap:10px;font:bold 30px Georgia;letter-spacing:-1px;text-transform:none}
+main.cover h1{font-size:111px}main.cover .mid{top:85px}main.cover .mid p{margin-top:12px}h1{font:normal 88px/1.01 Georgia;letter-spacing:-4px;margin:0}em{color:var(--accent,#54785c)}.mid{position:absolute;top:103px;width:100%;text-align:center}.mid p{margin:20px 0 0;font-size:26px}
+.device{position:absolute;transform-origin:0 0;background:#1c211f;padding:15px;border-radius:34px;box-shadow:0 2px 0 3px #929795,0 5px 0 5px #444b47,0 26px 50px #18291e35,0 60px 100px #16281e29;width:max-content}
+iframe{border:0;display:block;border-radius:20px;background:#faf9f6}
+.phone{padding:12px;border-radius:48px}.phone iframe{border-radius:37px}
+.laptop{border-radius:26px 26px 8px 8px;padding:17px 15px 22px}.laptop iframe{border-radius:9px}
+.laptop:after{content:'';position:absolute;bottom:-24px;left:-6%;width:112%;height:27px;border-radius:4px 4px 28px 28px;background:linear-gradient(#ddd,#9b9e9b 50%,#4f5352);box-shadow:0 12px 16px #10201755}
+.laptop:before{content:'';position:absolute;bottom:-10px;left:43%;background:#777e7c;width:14%;height:10px;border-radius:0 0 14px 14px;z-index:1}
+.foot{position:absolute;bottom:28px;left:0;width:100%;display:flex;justify-content:center;gap:16px}
+.tag{font-size:19px;letter-spacing:.3px;font-weight:600;background:#fffaf1;color:#284435;padding:13px 24px;border-radius:60px;box-shadow:0 3px 9px #273c2b21}
+.side{position:absolute;left:80px;top:161px;width:490px}.side p{line-height:1.45;margin:28px 0 40px;font-size:26px}.item{display:flex;gap:16px;align-items:flex-start;margin:30px 0;font-size:21px;line-height:1.4}.item b{display:block;font-size:25px;margin-bottom:4px}.item i{width:36px;height:36px;display:grid;place-items:center;background:var(--accent);color:white;flex:none;border-radius:50%;font:23px Arial}
+.land{position:absolute;bottom:0;width:100%;z-index:-1;left:0}.label{position:absolute;text-align:center;font:italic 29px Georgia}
+</style><main></main><script>
+const n=Number(location.hash.slice(1))||1,m=document.querySelector('main')
+m.style.transform='scale('+2+')'
+const palette=[[],['#fbf6eb','#54785c','#efb581','#dfdfbf','#a7b69e','#66856e','#385a49'],['#233e34','#f3be8f','#f7cc9d','#365447','#406452','#577b67','#799781'],['#fcf0e7','#a1533e','#f3b38d','#efdacd','#dfb9a4','#c7846c','#965743'],['#f4eff9','#725686','#ebbdaf','#e7dbea','#cbbdd6','#ab92bd','#796690'],['#f3f5ee','#477976','#edbe8d','#d6e2d5','#a7c4b6','#709a91','#386a62']][n]
+m.style.background=palette[0];m.style.setProperty('--accent',palette[1])
+if(n===2)m.style.color='#fff8e7'
+function device(page,x,y,w,h,s=1,type='',theme='Sage',dark=false){
+return '<div class="device '+type+'" style="left:'+x+'px;top:'+y+'px;transform:scale('+s+')"><iframe scrolling="no" width="'+w+'" height="'+h+'" src="sample.html#'+page+'-'+theme+(dark?'-dark':'')+'"></iframe></div>'}
+const header=(title)=>'<div class="head"><div class="logo"><svg width="36" height="40" viewBox="0 0 44 46"><circle cx="22" cy="16" r="12" fill="#e2a06f"/><path d="M2 18Q23 20 23 42Q3 39 2 18" fill="#8faa86"/><path d="M25 41Q25 19 43 13Q44 33 25 41" fill="currentColor"/></svg>Dayleaf</div>'+title+'</div>'
+const mid=(title,desc)=>'<div class="mid"><h1>'+title+'</h1><p>'+desc+'</p></div>'
+const foot=(...labels)=>'<div class="foot">'+labels.map(a=>'<div class="tag">'+a+'</div>').join('')+'</div>'
+const side=(title,desc,items)=>'<div class="side"><h1>'+title+'</h1><p>'+desc+'</p>'+items.map(([a,b])=>'<div class="item"><i>✓</i><div><b>'+a+'</b>'+b+'</div></div>').join('')+'</div>'
+let out='<svg class="land" viewBox="0 0 1250 720"><circle cx="'+(n===1?1075:1010)+'" cy="155" r="112" fill="'+palette[2]+'"/><path fill="'+palette[3]+'" d="M0 195Q180 81 403 207T841 205T1250 92V720H0Z"/><path fill="'+palette[4]+'" d="M0 154Q93 190 316 305T743 274T1250 202V720H0Z"/><path fill="'+palette[5]+'" d="M0 380Q144 206 470 461T923 411T1250 308V720H0Z"/><path fill="'+palette[6]+'" d="M0 476Q315 387 592 543T1250 395V720H0Z"/></svg>'
+if(n===1)out+=header('Digital download')+mid('2027 <em>Life Planner</em>','Budget, calendar, habits & meals in one web app')+device('Dashboard',153,283,1380,878,.65,'laptop')+device('Dashboard',925,402,390,840,.57,'phone')+foot('ADHD-friendly','Works offline','No subscription')
+if(n===2)out+=header('01   /   Budget planning')+'<div style="position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#233e34 34%,transparent 75%)"></div>'+side('What’s safe<br><em>to spend?</em>','See what’s left after expenses, bills and savings deposits.',[['Focus view','See your next three bills and<br>monthly budget together.'],['Category budgets','Track spending against your limits.'],['Savings & debt','Follow each goal and loan balance.']])+device('Focus',604,136,850,750,.67)+device('Budget',750,571,820,610,.48)+foot('Recurring bills','Payment reminders','Automatic totals')
+if(n===3)out+=header('02   /   Daily planning')+mid('Your week, <em>your way.</em>','Switch between daily, weekly, monthly, quarterly and yearly views.')+device('Calendar',145,301,942,835,.682,'','Apricot')+device('Habits',851,289,390,823,.69,'phone','Apricot')+foot('Meal planner','Habit tracker','Brain dump','12 notebooks')
+if(n===4){
+ out+=header('03   /   Personalization')+mid('Six themes. <em>One planner.</em>','Choose light or dark mode, then add your own name, logo and banner.')
+ ;['Sage','Lavender','Ocean','Rose','Apricot','Teal'].forEach((theme,i)=>{
+ let x=57+i*190,y=355+(i%2?43:0)
+ out+=device('Dashboard',x,y,390,880,.425,'phone',theme,i===2||i===5)+'<div class="label" style="left:'+x+'px;top:'+(y+409)+'px;width:176px;color:white;text-shadow:0 1px 6px #402948">'+theme+'</div>'
+ })
+ out+=foot('Personalized name, logo & banner','Light and dark modes')
+}
+if(n===5)out+=header('04   /   Offline access')+'<div style="position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#f3f5ee 36%,transparent 78%)"></div>'+side('Your planner,<br><em>offline.</em>','Extract the download and open index.html in your browser.',[['No account needed','Your entries stay in this browser.'],['PIN or pattern','Add an optional screen lock.'],['Backup & restore','Export your data to move it to another device.']])+device('Settings',628,123,520,800,.93,'','Teal')+foot('Digital product','No monthly fees','Manual data transfer')
+if(n===1)m.className='cover';m.innerHTML=out
+</script>
